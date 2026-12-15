@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kenchi-identity-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKenchiIdentity",
+  "ontologySha256": "0a2debe45201ef8df3de60f51306fa663563555299bd4d6a7c32e3eba4480e4e",
+  "ontologyMetadataSha256": "7fc048c23971eada1d95665cf0d68d29b7a6f457ef183df115c4148771a54aab",
+  "sdkTreeSha256": "e24ddd51db0d336d13c30842cc3529441c38f409e03071b8ac745b356bb626fc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f3232cb1050fd6c4b893ffdde7eb37729f0d1a578512385b7f3595d964d218b5"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "560732892369a53eb2a93c5c04b0885d3448a34617cd773ceb6ef0a645bbacd8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f7b506839d21335cd53479d3522effa6290c640f9e4d26e1b309ae69b8a668d2"
+    },
+    {
+      "path": "sdk/ontology/actions/issueProvenanceAttestation.ts",
+      "sha256": "624c9ce910a2ec363a9e90fd65795c21a55e487b55ceb755c9ff27468d2c1cf8"
+    },
+    {
+      "path": "sdk/ontology/actions/publishRegionReport.ts",
+      "sha256": "0fa0d4ef91cea8fb0cc253300b3f122b52201ab403422e07371db624d8c2741e"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileParcelValuation.ts",
+      "sha256": "73f324bc3291456af6892435a55fb6b755be1dea6a2cbcc4b94bfd28a182f3f3"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMurakumoNode.ts",
+      "sha256": "1dec01518e59a8ce62db088c9d125d08337711b5f80e3f32479dd4c72805a82c"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionIdentityCell.ts",
+      "sha256": "c3f0d2bef72ceda09d1277b4dcc5a406538b1bf2d3bc06d8e1acb544bccb9d44"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8edbac16c5d85753843e4a6ca0b870166dc14d0a6ebee8cafb16676278f4516e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1347fe8658a945b964f11eb9699198c433b848206e8daf84ece91ec164729b3e"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentityCell.ts",
+      "sha256": "ec4d4d2af67eed8d870c70dc99f36020c22bafb8e024d54158ad75276244d084"
+    },
+    {
+      "path": "sdk/ontology/objects/MurakumoNode.ts",
+      "sha256": "1c9a76155c8b4b7a4e15015b9a8e8719b4b96e573b5beb57fc594928950d3781"
+    },
+    {
+      "path": "sdk/ontology/objects/ParcelValuation.ts",
+      "sha256": "55689ba0162d2cc4d4d5540a6de14c323ef4838171694c267300cc134025b6a4"
+    },
+    {
+      "path": "sdk/ontology/objects/ProvenanceAttestation.ts",
+      "sha256": "7f05b83d2fe37569da07265accb1408c4a90dd43040f583d3b5d72f1219b6d6b"
+    },
+    {
+      "path": "sdk/ontology/objects/RegionReport.ts",
+      "sha256": "b6adc5a00299db951617985fe71a1f1254e89f04224bb2cb36a2bd64540869a7"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceLicense.ts",
+      "sha256": "23da4721051c01c6166680c543152e183c0bede3b2a604219315de4880785e2c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
