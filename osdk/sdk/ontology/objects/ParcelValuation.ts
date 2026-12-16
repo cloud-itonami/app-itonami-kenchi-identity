@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegionReport } from './RegionReport.js';
 import type { ProvenanceAttestation } from './ProvenanceAttestation.js';
+import type { RegionReport } from './RegionReport.js';
+import type { SourceLicense } from './SourceLicense.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +19,36 @@ import type {
 
 export namespace ParcelValuation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedValue'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReconciled'
+    | 'ontologyVerificationState'
     | 'parcelId'
-    | 'sourceAuthorityCount'
+    | 'reconciledValue'
+    | 'reconciliationTimestamp'
+    | 'repositoryAnchorId'
+    | 'sourceCount'
     | 'updatedAt'
     | 'validationDigest'
-    | 'valuationTimestamp';
+    | 'valuationDigest'
+    | 'valuationId';
 
   export interface Links {
-    readonly attestations: ProvenanceAttestation.ObjectSet;
-    readonly regionReports: RegionReport.ObjectSet;
+    readonly provenanceAttestations: ProvenanceAttestation.ObjectSet;
+    readonly regionReport: $SingleLinkAccessor<RegionReport>;
+    readonly sourceLicense: $SingleLinkAccessor<SourceLicense>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +70,6 @@ export namespace ParcelValuation {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedValue'
-     */
-    readonly estimatedValue: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,9 +82,9 @@ export namespace ParcelValuation {
     /**
      *   property status: active
      *
-     *   display name: 'IsReconciled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isReconciled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +94,27 @@ export namespace ParcelValuation {
     /**
      *   property status: active
      *
-     *   display name: 'SourceAuthorityCount'
+     *   display name: 'ReconciledValue'
      */
-    readonly sourceAuthorityCount: $PropType['integer'] | undefined;
+    readonly reconciledValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReconciliationTimestamp'
+     */
+    readonly reconciliationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCount'
+     */
+    readonly sourceCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -106,9 +130,15 @@ export namespace ParcelValuation {
     /**
      *   property status: active
      *
-     *   display name: 'ValuationTimestamp'
+     *   display name: 'ValuationDigest'
      */
-    readonly valuationTimestamp: $PropType['timestamp'] | undefined;
+    readonly valuationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValuationId'
+     */
+    readonly valuationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,8 +169,8 @@ export interface ParcelValuation extends $ObjectTypeDefinition {
     strictProps: ParcelValuation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ParcelValuation';
-    description: 'A measured valuation of a single real-estate parcel derived from one or more external market authorities.';
-    displayName: 'Parcel Valuation Record';
+    description: 'A reconciled valuation record for a single land parcel, derived from multiple open-authority measurements.';
+    displayName: 'Parcel Valuation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +178,26 @@ export interface ParcelValuation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestations: $ObjectMetadata.Link<ProvenanceAttestation, true>;
-      regionReports: $ObjectMetadata.Link<RegionReport, true>;
+      provenanceAttestations: $ObjectMetadata.Link<ProvenanceAttestation, true>;
+      regionReport: $ObjectMetadata.Link<RegionReport, false>;
+      sourceLicense: $ObjectMetadata.Link<SourceLicense, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +219,6 @@ export interface ParcelValuation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedValue'
-       */
-      estimatedValue: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,9 +231,9 @@ export interface ParcelValuation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReconciled'
+       *   display name: 'OntologyVerificationState'
        */
-      isReconciled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +243,27 @@ export interface ParcelValuation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceAuthorityCount'
+       *   display name: 'ReconciledValue'
        */
-      sourceAuthorityCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      reconciledValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReconciliationTimestamp'
+       */
+      reconciliationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCount'
+       */
+      sourceCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,9 +279,15 @@ export interface ParcelValuation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ValuationTimestamp'
+       *   display name: 'ValuationDigest'
        */
-      valuationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      valuationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValuationId'
+       */
+      valuationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ParcelValuation';
     status: 'ACTIVE';

@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerMurakumoNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    computeWeight: {
-      displayName: 'ComputeWeight';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,29 +47,47 @@ export namespace registerMurakumoNode {
       nullable: false;
       type: 'string';
     };
+    heartbeatIntervalMs: {
+      displayName: 'HeartbeatIntervalMs';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     isOnline: {
       displayName: 'IsOnline';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    linkedCellCount: {
-      displayName: 'LinkedCellCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    nodeName: {
-      displayName: 'NodeName';
+    meshAddress: {
+      displayName: 'MeshAddress';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registeredTimestamp: {
-      displayName: 'RegisteredTimestamp';
+    nodeId: {
+      displayName: 'NodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,10 @@ export namespace registerMurakumoNode {
   };
 
   /**
-   * Register a new computation node in the Murakumo graph with assigned compute weight.
+   * Register a new mesh node into the Murakumo distributed identity mesh, assigning a mesh address and initial heartbeat interval.
    */
   export interface Params {
-    readonly computeWeight: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace registerMurakumoNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly heartbeatIntervalMs?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly isOnline?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly linkedCellCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly meshAddress: ActionParam.PrimitiveType<'string'>;
 
-    readonly nodeName: ActionParam.PrimitiveType<'string'>;
+    readonly nodeId: ActionParam.PrimitiveType<'string'>;
 
-    readonly registeredTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerMurakumoNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new computation node in the Murakumo graph with assigned compute weight.
+     * Register a new mesh node into the Murakumo distributed identity mesh, assigning a mesh address and initial heartbeat interval.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerMurakumoNode.Params,
@@ -132,29 +156,32 @@ export namespace registerMurakumoNode {
 }
 
 /**
- * Register a new computation node in the Murakumo graph with assigned compute weight.
+ * Register a new mesh node into the Murakumo distributed identity mesh, assigning a mesh address and initial heartbeat interval.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} computeWeight
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"integer">} [heartbeatIntervalMs]
  * @param {ActionParam.PrimitiveType<"boolean">} [isOnline]
- * @param {ActionParam.PrimitiveType<"integer">} [linkedCellCount]
- * @param {ActionParam.PrimitiveType<"string">} nodeName
- * @param {ActionParam.PrimitiveType<"timestamp">} registeredTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} meshAddress
+ * @param {ActionParam.PrimitiveType<"string">} nodeId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerMurakumoNode extends ActionDefinition<registerMurakumoNode.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerMurakumoNode';
-    description: 'Register a new computation node in the Murakumo graph with assigned compute weight.';
+    description: 'Register a new mesh node into the Murakumo distributed identity mesh, assigning a mesh address and initial heartbeat interval.';
     displayName: 'Register Murakumo Node';
     modifiedEntities: {
       MurakumoNode: {

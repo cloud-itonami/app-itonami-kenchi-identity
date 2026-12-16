@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,172 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kenchi-identity under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objParcelValuation = defineObject({
-  apiName: "ParcelValuation",
-  displayName: "Parcel Valuation Record",
-  pluralDisplayName: "Parcel Valuation Records",
-  description: "A measured valuation of a single real-estate parcel derived from one or more external market authorities.",
+export const objIdentityCell = defineObject({
+  apiName: "IdentityCell",
+  displayName: "Identity Cell",
+  pluralDisplayName: "Identity Cells",
+  description: "A state-machine cell within the kenchi identity graph, governing lifecycle transitions of a sovereign identity artifact.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    cellId: str(),
+    currentState: str(),
+    transitionCount: int(),
+    lastTransitionAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMurakumoNode = defineObject({
+  apiName: "MurakumoNode",
+  displayName: "Murakumo Mesh Node",
+  pluralDisplayName: "Murakumo Mesh Nodes",
+  description: "A node in the Murakumo distributed mesh that participates in cross-realm identity attestation and georegistration.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    nodeId: str(),
+    meshAddress: str(),
+    registrationTimestamp: ts(),
+    heartbeatIntervalMs: int(),
+    isOnline: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objParcelValuation = defineObject({
+  apiName: "ParcelValuation",
+  displayName: "Parcel Valuation",
+  pluralDisplayName: "Parcel Valuations",
+  description: "A reconciled valuation record for a single land parcel, derived from multiple open-authority measurements.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    valuationId: str(),
     parcelId: str(),
-    estimatedValue: dbl(),
-    valuationTimestamp: ts(),
-    isReconciled: bool(),
-    sourceAuthorityCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reconciledValue: dbl(),
+    sourceCount: int(),
+    reconciliationTimestamp: ts(),
+    valuationDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +209,24 @@ export const objProvenanceAttestation = defineObject({
   apiName: "ProvenanceAttestation",
   displayName: "Provenance Attestation",
   pluralDisplayName: "Provenance Attestations",
-  description: "A cryptographically signed attestation recording the origin and lineage of a valuation result.",
+  description: "A cryptographically signed attestation binding a valuation or report to its source authorities and measurement chain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    didIdentifier: str(),
-    attestationTimestamp: ts(),
-    signatureHash: str(),
+    attestationId: str(),
+    issuerDid: str(),
+    issuedAt: ts(),
+    signatureDigest: str(),
     isValid: bool(),
-    chainDepth: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +236,25 @@ export const objRegionReport = defineObject({
   apiName: "RegionReport",
   displayName: "Region Report",
   pluralDisplayName: "Region Reports",
-  description: "An aggregated valuation report covering a geographic region, reconciling multiple parcel valuations.",
+  description: "An aggregated cadastral report covering a geographic region, summarizing parcel valuations and source coverage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    reportId: str(),
     regionCode: str(),
-    medianValue: dbl(),
     parcelCount: int(),
-    reportTimestamp: ts(),
-    isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    medianValue: dbl(),
+    publishedAt: ts(),
+    coverageRatio: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,86 +264,79 @@ export const objSourceLicense = defineObject({
   apiName: "SourceLicense",
   displayName: "Source License",
   pluralDisplayName: "Source Licenses",
-  description: "A license record governing the use and redistribution terms of a valuation data source.",
+  description: "A license record governing the terms under which an open-authority data source may be ingested into the kenchi valuation pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sourceName: str(),
+    licenseId: str(),
+    sourceAuthority: str(),
     licenseType: str(),
-    issuedTimestamp: ts(),
-    allowsRedistribution: bool(),
-    attributionRequired: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    grantedAt: ts(),
+    expiresAt: ts(),
+    isRevoked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objIdentityCell = defineObject({
-  apiName: "IdentityCell",
-  displayName: "Identity Cell",
-  pluralDisplayName: "Identity Cells",
-  description: "A state-machine cell within the kenchi identity graph governing actor permissions and lifecycle transitions.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    cellPath: str(),
-    currentState: str(),
-    transitionCount: int(),
-    lastTransitionTimestamp: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMurakumoNode = defineObject({
-  apiName: "MurakumoNode",
-  displayName: "Murakumo Node",
-  pluralDisplayName: "Murakumo Nodes",
-  description: "A node in the Murakumo distributed computation graph that orchestrates valuation reconciliation across cells.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    nodeName: str(),
-    computeWeight: dbl(),
-    registeredTimestamp: ts(),
-    isOnline: bool(),
-    linkedCellCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkParcelHasValuation = defineLink({
-  apiName: "parcelHasValuation",
+export const linkIdentityCellHasMurakumoNode = defineLink({
+  apiName: "identityCellHasMurakumoNode",
   one: {
-    object: objParcelValuation,
+    object: objIdentityCell,
     metadata: {
-      apiName: "regionReports",
-      displayName: "regionReports",
-      pluralDisplayName: "regionReports",
+      apiName: "murakumoNodes",
+      displayName: "murakumoNodes",
+      pluralDisplayName: "murakumoNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
+    object: objMurakumoNode,
+    metadata: {
+      apiName: "identityCell",
+      displayName: "identityCell",
+      pluralDisplayName: "identityCell",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkParcelValuationHasProvenanceAttestation = defineLink({
+  apiName: "parcelValuationHasProvenanceAttestation",
+  one: {
+    object: objParcelValuation,
+    metadata: {
+      apiName: "provenanceAttestations",
+      displayName: "provenanceAttestations",
+      pluralDisplayName: "provenanceAttestations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objProvenanceAttestation,
+    metadata: {
+      apiName: "parcelValuation",
+      displayName: "parcelValuation",
+      pluralDisplayName: "parcelValuation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRegionReportCoversParcelValuations = defineLink({
+  apiName: "regionReportCoversParcelValuations",
+  one: {
     object: objRegionReport,
     metadata: {
       apiName: "parcelValuations",
@@ -244,167 +345,119 @@ export const linkParcelHasValuation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkValuationAttestedBy = defineLink({
-  apiName: "valuationAttestedBy",
-  one: {
+  toMany: {
     object: objParcelValuation,
     metadata: {
-      apiName: "attestations",
-      displayName: "attestations",
-      pluralDisplayName: "attestations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objProvenanceAttestation,
-    metadata: {
-      apiName: "valuedParcel",
-      displayName: "valuedParcel",
-      pluralDisplayName: "valuedParcel",
+      apiName: "regionReport",
+      displayName: "regionReport",
+      pluralDisplayName: "regionReport",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceGovernsLicense = defineLink({
-  apiName: "sourceGovernsLicense",
+export const linkSourceLicenseAuthorizesParcelValuation = defineLink({
+  apiName: "sourceLicenseAuthorizesParcelValuation",
   one: {
     object: objSourceLicense,
     metadata: {
-      apiName: "attestations",
-      displayName: "attestations",
-      pluralDisplayName: "attestations",
+      apiName: "parcelValuations",
+      displayName: "parcelValuations",
+      pluralDisplayName: "parcelValuations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objParcelValuation,
+    metadata: {
+      apiName: "sourceLicense",
+      displayName: "sourceLicense",
+      pluralDisplayName: "sourceLicense",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkMurakumoNodeAttestsProvenanceAttestation = defineLink({
+  apiName: "murakumoNodeAttestsProvenanceAttestation",
+  one: {
+    object: objMurakumoNode,
+    metadata: {
+      apiName: "provenanceAttestations",
+      displayName: "provenanceAttestations",
+      pluralDisplayName: "provenanceAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProvenanceAttestation,
     metadata: {
-      apiName: "licensedSources",
-      displayName: "licensedSources",
-      pluralDisplayName: "licensedSources",
+      apiName: "murakumoNode",
+      displayName: "murakumoNode",
+      pluralDisplayName: "murakumoNode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIdentityCellOrchestratedBy = defineLink({
-  apiName: "identityCellOrchestratedBy",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kenchiIdentityValuationToRepositoryAnchor",
   one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kenchiIdentityValuationGovernedRecords",
+      displayName: "kenchiIdentityValuationGovernedRecords",
+      pluralDisplayName: "kenchiIdentityValuationGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objIdentityCell,
     metadata: {
-      apiName: "orchestratingNodes",
-      displayName: "orchestratingNodes",
-      pluralDisplayName: "orchestratingNodes",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objMurakumoNode,
-    metadata: {
-      apiName: "identityCells",
-      displayName: "identityCells",
-      pluralDisplayName: "identityCells",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkMurakumoNodeCoversRegion = defineLink({
-  apiName: "murakumoNodeCoversRegion",
+export const linkToCanonicalParent = defineLink({
+  apiName: "kenchiIdentityValuationToCanonicalParent",
   one: {
-    object: objMurakumoNode,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "regionReports",
-      displayName: "regionReports",
-      pluralDisplayName: "regionReports",
+      apiName: "kenchiIdentityValuationDomainItems",
+      displayName: "kenchiIdentityValuationDomainItems",
+      pluralDisplayName: "kenchiIdentityValuationDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegionReport,
+    object: objIdentityCell,
     metadata: {
-      apiName: "computingNodes",
-      displayName: "computingNodes",
-      pluralDisplayName: "computingNodes",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const actionReconcileParcelValuation = defineCreateObjectAction({
-  objectType: objParcelValuation,
-  apiName: "reconcile-parcel-valuation",
-  displayName: "Reconcile Parcel Valuation",
-  description: "Reconcile disagreeing source valuations into a single reconciled estimate and mark the record as reconciled.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    parcelId: reqStr(),
-    estimatedValue: reqDbl(),
-    valuationTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIssueProvenanceAttestation = defineCreateObjectAction({
-  objectType: objProvenanceAttestation,
-  apiName: "issue-provenance-attestation",
-  displayName: "Issue Provenance Attestation",
-  description: "Create a new cryptographic attestation linking a valuation to its source authority via DID.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    didIdentifier: reqStr(),
-    attestationTimestamp: reqTs(),
-    signatureHash: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishRegionReport = defineCreateObjectAction({
-  objectType: objRegionReport,
-  apiName: "publish-region-report",
-  displayName: "Publish Region Report",
-  description: "Mark a region report as published to the open ledger, making it publicly accessible.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    regionCode: reqStr(),
-    medianValue: reqDbl(),
-    parcelCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionTransitionIdentityCell = defineCreateObjectAction({
   objectType: objIdentityCell,
   apiName: "transition-identity-cell",
   displayName: "Transition Identity Cell",
-  description: "Advance an identity cell to its next state in the state machine, recording the transition.",
+  description: "Advance the identity cell state machine to the next permitted state, recording the transition timestamp and incrementing the transition count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    cellPath: reqStr(),
+    cellId: reqStr(),
     currentState: reqStr(),
     transitionCount: reqInt(),
     egressPermitted: reqBool(),
@@ -419,13 +472,89 @@ export const actionRegisterMurakumoNode = defineCreateObjectAction({
   objectType: objMurakumoNode,
   apiName: "register-murakumo-node",
   displayName: "Register Murakumo Node",
-  description: "Register a new computation node in the Murakumo graph with assigned compute weight.",
+  description: "Register a new mesh node into the Murakumo distributed identity mesh, assigning a mesh address and initial heartbeat interval.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    nodeName: reqStr(),
-    computeWeight: reqDbl(),
-    registeredTimestamp: reqTs(),
+    nodeId: reqStr(),
+    meshAddress: reqStr(),
+    registrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionReconcileParcelValuation = defineCreateObjectAction({
+  objectType: objParcelValuation,
+  apiName: "reconcile-parcel-valuation",
+  displayName: "Reconcile Parcel Valuation",
+  description: "Reconcile multiple open-authority source measurements into a single reconciled parcel value, computing the valuation digest.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    valuationId: reqStr(),
+    parcelId: reqStr(),
+    reconciledValue: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIssueProvenanceAttestation = defineCreateObjectAction({
+  objectType: objProvenanceAttestation,
+  apiName: "issue-provenance-attestation",
+  displayName: "Issue Provenance Attestation",
+  description: "Issue a cryptographically signed provenance attestation binding a valuation or report to its measurement chain and source authorities.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    attestationId: reqStr(),
+    issuerDid: reqStr(),
+    issuedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishRegionReport = defineCreateObjectAction({
+  objectType: objRegionReport,
+  apiName: "publish-region-report",
+  displayName: "Publish Region Report",
+  description: "Publish a region report to the open ledger, computing coverage ratio and median value from constituent parcel valuations.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reportId: reqStr(),
+    regionCode: reqStr(),
+    parcelCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRevokeSourceLicense = defineCreateObjectAction({
+  objectType: objSourceLicense,
+  apiName: "revoke-source-license",
+  displayName: "Revoke Source License",
+  description: "Revoke an active source license, halting further ingestion of data from the associated authority.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    licenseId: reqStr(),
+    sourceAuthority: reqStr(),
+    licenseType: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

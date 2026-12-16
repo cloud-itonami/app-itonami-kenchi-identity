@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProvenanceAttestation } from './ProvenanceAttestation.js';
+import type { ParcelValuation } from './ParcelValuation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,34 @@ import type {
 
 export namespace SourceLicense {
   export type PropertyKeys =
-    | 'allowsRedistribution'
-    | 'attributionRequired'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expiresAt'
     | 'governanceStatus'
-    | 'issuedTimestamp'
+    | 'grantedAt'
+    | 'isRevoked'
+    | 'licenseId'
     | 'licenseType'
-    | 'sourceName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceAuthority'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestations: ProvenanceAttestation.ObjectSet;
+    readonly parcelValuations: ParcelValuation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowsRedistribution'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allowsRedistribution: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttributionRequired'
-     */
-    readonly attributionRequired: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +72,33 @@ export namespace SourceLicense {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiresAt'
+     */
+    readonly expiresAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTimestamp'
+     *   display name: 'GrantedAt'
      */
-    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
+    readonly grantedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsRevoked'
+     */
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LicenseId'
+     */
+    readonly licenseId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +108,21 @@ export namespace SourceLicense {
     /**
      *   property status: active
      *
-     *   display name: 'SourceName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceAuthority'
+     */
+    readonly sourceAuthority: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface SourceLicense extends $ObjectTypeDefinition {
     strictProps: SourceLicense.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceLicense';
-    description: 'A license record governing the use and redistribution terms of a valuation data source.';
+    description: 'A license record governing the terms under which an open-authority data source may be ingested into the kenchi valuation pipeline.';
     displayName: 'Source License';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface SourceLicense extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestations: $ObjectMetadata.Link<ProvenanceAttestation, true>;
+      parcelValuations: $ObjectMetadata.Link<ParcelValuation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +189,9 @@ export interface SourceLicense extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllowsRedistribution'
+       *   display name: 'CanonicalTargetId'
        */
-      allowsRedistribution: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttributionRequired'
-       */
-      attributionRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +219,33 @@ export interface SourceLicense extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiresAt'
+       */
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTimestamp'
+       *   display name: 'GrantedAt'
        */
-      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsRevoked'
+       */
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LicenseId'
+       */
+      licenseId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +255,21 @@ export interface SourceLicense extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceName'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceAuthority'
+       */
+      sourceAuthority: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
