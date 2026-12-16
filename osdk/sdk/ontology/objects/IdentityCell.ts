@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MurakumoNode } from './MurakumoNode.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +19,40 @@ import type {
 
 export namespace IdentityCell {
   export type PropertyKeys =
-    | 'cellPath'
+    | 'canonicalTargetId'
+    | 'cellId'
     | 'createdAt'
     | 'currentState'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastTransitionTimestamp'
+    | 'lastTransitionAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'transitionCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly orchestratingNodes: MurakumoNode.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly murakumoNodes: MurakumoNode.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellPath'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellPath: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellId'
+     */
+    readonly cellId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +92,21 @@ export namespace IdentityCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastTransitionAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastTransitionAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastTransitionTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastTransitionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +155,7 @@ export interface IdentityCell extends $ObjectTypeDefinition {
     strictProps: IdentityCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentityCell';
-    description: 'A state-machine cell within the kenchi identity graph governing actor permissions and lifecycle transitions.';
+    description: 'A state-machine cell within the kenchi identity graph, governing lifecycle transitions of a sovereign identity artifact.';
     displayName: 'Identity Cell';
     icon: {
       type: 'blueprint';
@@ -146,13 +164,15 @@ export interface IdentityCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orchestratingNodes: $ObjectMetadata.Link<MurakumoNode, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      murakumoNodes: $ObjectMetadata.Link<MurakumoNode, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +181,15 @@ export interface IdentityCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellPath'
+       *   display name: 'CanonicalTargetId'
        */
-      cellPath: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellId'
+       */
+      cellId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +229,21 @@ export interface IdentityCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastTransitionAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastTransitionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastTransitionTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      lastTransitionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

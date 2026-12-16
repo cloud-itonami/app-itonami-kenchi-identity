@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IdentityCell } from './IdentityCell.js';
-import type { RegionReport } from './RegionReport.js';
+import type { ProvenanceAttestation } from './ProvenanceAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,34 @@ import type {
 
 export namespace MurakumoNode {
   export type PropertyKeys =
-    | 'computeWeight'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'heartbeatIntervalMs'
     | 'isOnline'
-    | 'linkedCellCount'
-    | 'nodeName'
-    | 'registeredTimestamp'
+    | 'meshAddress'
+    | 'nodeId'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly identityCells: $SingleLinkAccessor<IdentityCell>;
-    readonly regionReports: RegionReport.ObjectSet;
+    readonly identityCell: $SingleLinkAccessor<IdentityCell>;
+    readonly provenanceAttestations: ProvenanceAttestation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComputeWeight'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly computeWeight: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +79,45 @@ export namespace MurakumoNode {
     /**
      *   property status: active
      *
+     *   display name: 'HeartbeatIntervalMs'
+     */
+    readonly heartbeatIntervalMs: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsOnline'
      */
     readonly isOnline: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedCellCount'
+     *   display name: 'MeshAddress'
      */
-    readonly linkedCellCount: $PropType['integer'] | undefined;
+    readonly meshAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeName'
+     *   display name: 'NodeId'
      */
-    readonly nodeName: $PropType['string'] | undefined;
+    readonly nodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registeredTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
     strictProps: MurakumoNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MurakumoNode';
-    description: 'A node in the Murakumo distributed computation graph that orchestrates valuation reconciliation across cells.';
-    displayName: 'Murakumo Node';
+    description: 'A node in the Murakumo distributed mesh that participates in cross-realm identity attestation and georegistration.';
+    displayName: 'Murakumo Mesh Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +169,14 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      identityCells: $ObjectMetadata.Link<IdentityCell, false>;
-      regionReports: $ObjectMetadata.Link<RegionReport, true>;
+      identityCell: $ObjectMetadata.Link<IdentityCell, false>;
+      provenanceAttestations: $ObjectMetadata.Link<ProvenanceAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,9 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComputeWeight'
+       *   display name: 'CanonicalTargetId'
        */
-      computeWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +221,45 @@ export interface MurakumoNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HeartbeatIntervalMs'
+       */
+      heartbeatIntervalMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsOnline'
        */
       isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedCellCount'
+       *   display name: 'MeshAddress'
        */
-      linkedCellCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      meshAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeName'
+       *   display name: 'NodeId'
        */
-      nodeName: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      registeredTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

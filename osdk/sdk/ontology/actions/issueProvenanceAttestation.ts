@@ -11,29 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueProvenanceAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
+    attestationId: {
+      displayName: 'AttestationId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    chainDepth: {
-      displayName: 'ChainDepth';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    didIdentifier: {
-      displayName: 'DidIdentifier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,16 +53,40 @@ export namespace issueProvenanceAttestation {
       nullable: false;
       type: 'string';
     };
+    issuedAt: {
+      displayName: 'IssuedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    issuerDid: {
+      displayName: 'IssuerDid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     isValid: {
       displayName: 'IsValid';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    signatureHash: {
-      displayName: 'SignatureHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signatureDigest: {
+      displayName: 'SignatureDigest';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,16 +104,14 @@ export namespace issueProvenanceAttestation {
   };
 
   /**
-   * Create a new cryptographic attestation linking a valuation to its source authority via DID.
+   * Issue a cryptographically signed provenance attestation binding a valuation or report to its measurement chain and source authorities.
    */
   export interface Params {
-    readonly attestationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly attestationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly chainDepth?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly didIdentifier: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +121,17 @@ export namespace issueProvenanceAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly issuerDid: ActionParam.PrimitiveType<'string'>;
+
     readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly signatureHash: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signatureDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace issueProvenanceAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new cryptographic attestation linking a valuation to its source authority via DID.
+     * Issue a cryptographically signed provenance attestation binding a valuation or report to its measurement chain and source authorities.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueProvenanceAttestation.Params,
@@ -132,29 +156,32 @@ export namespace issueProvenanceAttestation {
 }
 
 /**
- * Create a new cryptographic attestation linking a valuation to its source authority via DID.
+ * Issue a cryptographically signed provenance attestation binding a valuation or report to its measurement chain and source authorities.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} attestationTimestamp
- * @param {ActionParam.PrimitiveType<"integer">} [chainDepth]
+ * @param {ActionParam.PrimitiveType<"string">} attestationId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} didIdentifier
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} issuerDid
  * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
- * @param {ActionParam.PrimitiveType<"string">} signatureHash
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [signatureDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueProvenanceAttestation extends ActionDefinition<issueProvenanceAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueProvenanceAttestation';
-    description: 'Create a new cryptographic attestation linking a valuation to its source authority via DID.';
+    description: 'Issue a cryptographically signed provenance attestation binding a valuation or report to its measurement chain and source authorities.';
     displayName: 'Issue Provenance Attestation';
     modifiedEntities: {
       ProvenanceAttestation: {

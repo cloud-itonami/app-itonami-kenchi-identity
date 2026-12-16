@@ -3,6 +3,7 @@ export {
   publishRegionReport,
   reconcileParcelValuation,
   registerMurakumoNode,
+  revokeSourceLicense,
   transitionIdentityCell,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
@@ -11,8 +12,10 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   IdentityCell,
   MurakumoNode,
+  SekaiShushuDomain,
   ParcelValuation,
   ProvenanceAttestation,
   RegionReport,

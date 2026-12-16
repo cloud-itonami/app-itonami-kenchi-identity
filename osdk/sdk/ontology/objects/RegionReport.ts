@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ParcelValuation } from './ParcelValuation.js';
-import type { MurakumoNode } from './MurakumoNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,40 @@ import type {
 
 export namespace RegionReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
     | 'medianValue'
+    | 'ontologyVerificationState'
     | 'parcelCount'
+    | 'publishedAt'
     | 'regionCode'
-    | 'reportTimestamp'
+    | 'reportId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly computingNodes: $SingleLinkAccessor<MurakumoNode>;
-    readonly parcelValuations: $SingleLinkAccessor<ParcelValuation>;
+    readonly parcelValuations: ParcelValuation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +84,15 @@ export namespace RegionReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
-     */
-    readonly isPublished: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MedianValue'
      */
     readonly medianValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +102,27 @@ export namespace RegionReport {
     /**
      *   property status: active
      *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegionCode'
      */
     readonly regionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportTimestamp'
+     *   display name: 'ReportId'
      */
-    readonly reportTimestamp: $PropType['timestamp'] | undefined;
+    readonly reportId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface RegionReport extends $ObjectTypeDefinition {
     strictProps: RegionReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegionReport';
-    description: 'An aggregated valuation report covering a geographic region, reconciling multiple parcel valuations.';
+    description: 'An aggregated cadastral report covering a geographic region, summarizing parcel valuations and source coverage.';
     displayName: 'Region Report';
     icon: {
       type: 'blueprint';
@@ -148,19 +174,30 @@ export interface RegionReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      computingNodes: $ObjectMetadata.Link<MurakumoNode, false>;
-      parcelValuations: $ObjectMetadata.Link<ParcelValuation, false>;
+      parcelValuations: $ObjectMetadata.Link<ParcelValuation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +231,15 @@ export interface RegionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
-       */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MedianValue'
        */
       medianValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +249,27 @@ export interface RegionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegionCode'
        */
       regionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportTimestamp'
+       *   display name: 'ReportId'
        */
-      reportTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

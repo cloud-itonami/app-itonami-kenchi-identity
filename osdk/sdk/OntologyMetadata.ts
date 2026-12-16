@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/kenchi-valuation-identity-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/kenchi-identity-valuation-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-kenchi-identity-v1';
 /**

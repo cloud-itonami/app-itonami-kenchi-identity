@@ -2,115 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.kenchivaluationidentity.ontology
+(ontology cloud.itonami.kenchiidentityvaluation.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kenchi-identity")
-  (:iri-base "https://itonami.cloud/ns/kenchi-valuation-identity#")
+  (:iri-base "https://itonami.cloud/ns/kenchi-identity-valuation#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kenchi-valuation-identity/ParcelValuation
+  (class :kenchi-identity-valuation/IdentityCell
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation-identity/DomainGovernedArtifact])
-    (:primary-key :kenchi-valuation-identity/entityId)
-    (:required [:kenchi-valuation-identity/entityId :kenchi-valuation-identity/parcelId :kenchi-valuation-identity/estimatedValue :kenchi-valuation-identity/valuationTimestamp :kenchi-valuation-identity/isReconciled :kenchi-valuation-identity/sourceAuthorityCount])
-    (:invariant "Every ParcelValuation must carry at least one ProvenanceAttestation before reconciliation; no valuation may be marked reconciled without a v")
-    (:meaning "governor"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenchi-identity-valuation/entityId)
+    (:required [:kenchi-identity-valuation/entityId :kenchi-identity-valuation/cellId :kenchi-identity-valuation/currentState :kenchi-identity-valuation/transitionCount :kenchi-identity-valuation/lastTransitionAt])
+    (:invariant "transitionCount >= 0 AND currentState is a member of the defined state set AND lastTransitionAt is monotonically non-decreasing.")
+    (:meaning "Governs the state-machine invariant that an IdentityCell may only transition along edges defined by the kenchi cell state machine (src/kench"))
 
-  (class :kenchi-valuation-identity/ProvenanceAttestation
+  (class :kenchi-identity-valuation/MurakumoNode
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation-identity/DomainGovernedArtifact])
-    (:primary-key :kenchi-valuation-identity/entityId)
-    (:required [:kenchi-valuation-identity/entityId :kenchi-valuation-identity/didIdentifier :kenchi-valuation-identity/attestationTimestamp :kenchi-valuation-identity/signatureHash :kenchi-valuation-identity/isValid :kenchi-valuation-identity/chainDepth])
-    (:invariant "No ParcelValuation may reference a parcel within the inalienable Land Trust boundary; such parcels are excluded by constitution and must nev")
-    (:meaning "sovereignty-guard"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenchi-identity-valuation/entityId)
+    (:required [:kenchi-identity-valuation/entityId :kenchi-identity-valuation/nodeId :kenchi-identity-valuation/meshAddress :kenchi-identity-valuation/registrationTimestamp :kenchi-identity-valuation/heartbeatIntervalMs :kenchi-identity-valuation/isOnline])
+    (:invariant "sourceCount >= 1 AND reconciledValue > 0.0 AND reconciliationTimestamp is not null.")
+    (:meaning "Enforces that a ParcelValuation is only considered reconciled when at least one SourceLicense authorizes ingestion and a ProvenanceAttestati"))
 
-  (class :kenchi-valuation-identity/RegionReport
+  (class :kenchi-identity-valuation/ParcelValuation
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation-identity/DomainGovernedArtifact])
-    (:primary-key :kenchi-valuation-identity/entityId)
-    (:required [:kenchi-valuation-identity/entityId :kenchi-valuation-identity/regionCode :kenchi-valuation-identity/medianValue :kenchi-valuation-identity/parcelCount :kenchi-valuation-identity/reportTimestamp :kenchi-valuation-identity/isPublished])
-    (:invariant "Any ProvenanceAttestation referencing a restricted or proprietary SourceLicense must carry an explicit redistribution flag; redistribution w")
-    (:meaning "compliance-check"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenchi-identity-valuation/entityId)
+    (:required [:kenchi-identity-valuation/entityId :kenchi-identity-valuation/valuationId :kenchi-identity-valuation/parcelId :kenchi-identity-valuation/reconciledValue :kenchi-identity-valuation/sourceCount :kenchi-identity-valuation/reconciliationTimestamp :kenchi-identity-valuation/valuationDigest])
+    (:invariant "issuerDid matches DID pattern AND signatureDigest is a valid SHA-256 hex string AND isValid is true for active attestations.")
+    (:meaning "Ensures that every ProvenanceAttestation is bound to a valid issuer DID and that the signature digest matches the canonical payload."))
 
-  (class :kenchi-valuation-identity/SourceLicense
+  (class :kenchi-identity-valuation/ProvenanceAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation-identity/DomainGovernedArtifact])
-    (:primary-key :kenchi-valuation-identity/entityId)
-    (:required [:kenchi-valuation-identity/entityId :kenchi-valuation-identity/sourceName :kenchi-valuation-identity/licenseType :kenchi-valuation-identity/issuedTimestamp :kenchi-valuation-identity/allowsRedistribution :kenchi-valuation-identity/attributionRequired])
-    (:invariant "A MurakumoNode may only be linked to IdentityCells in the 'active' state; transitioning a cell to 'dormant' requires unlinking all associate")
-    (:meaning "orchestrator"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenchi-identity-valuation/entityId)
+    (:required [:kenchi-identity-valuation/entityId :kenchi-identity-valuation/attestationId :kenchi-identity-valuation/issuerDid :kenchi-identity-valuation/issuedAt :kenchi-identity-valuation/signatureDigest :kenchi-identity-valuation/isValid])
+    (:invariant "coverageRatio >= 0.0 AND coverageRatio <= 1.0 AND parcelCount > 0 AND publishedAt is not null.")
+    (:meaning "Guarantees that a RegionReport is only publishable when coverage ratio meets the minimum threshold defined by the kenchi survey charter."))
 
-  (class :kenchi-valuation-identity/IdentityCell
+  (class :kenchi-identity-valuation/RegionReport
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation-identity/DomainGovernedArtifact])
-    (:primary-key :kenchi-valuation-identity/entityId)
-    (:required [:kenchi-valuation-identity/entityId :kenchi-valuation-identity/cellPath :kenchi-valuation-identity/currentState :kenchi-valuation-identity/transitionCount :kenchi-valuation-identity/lastTransitionTimestamp :kenchi-valuation-identity/isActive])
-    (:invariant "A RegionReport's medianValue must be computable from its linked ParcelValuations; reports with zero linked valuations must remain unpublishe")
-    (:meaning "collector"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenchi-identity-valuation/entityId)
+    (:required [:kenchi-identity-valuation/entityId :kenchi-identity-valuation/reportId :kenchi-identity-valuation/regionCode :kenchi-identity-valuation/parcelCount :kenchi-identity-valuation/medianValue :kenchi-identity-valuation/publishedAt :kenchi-identity-valuation/coverageRatio])
+    (:invariant "heartbeatIntervalMs > 0 AND registrationTimestamp is not null AND isOnline reflects the latest liveness probe.")
+    (:meaning "Maintains the invariant that a MurakumoNode is only considered online if its heartbeat interval is positive and it has been registered withi"))
 
-  (class :kenchi-valuation-identity/MurakumoNode
+  (class :kenchi-identity-valuation/SourceLicense
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation-identity/DomainGovernedArtifact])
-    (:primary-key :kenchi-valuation-identity/entityId)
-    (:required [:kenchi-valuation-identity/entityId :kenchi-valuation-identity/nodeName :kenchi-valuation-identity/computeWeight :kenchi-valuation-identity/registeredTimestamp :kenchi-valuation-identity/isOnline :kenchi-valuation-identity/linkedCellCount])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenchi-identity-valuation/entityId)
+    (:required [:kenchi-identity-valuation/entityId :kenchi-identity-valuation/licenseId :kenchi-identity-valuation/sourceAuthority :kenchi-identity-valuation/licenseType :kenchi-identity-valuation/grantedAt :kenchi-identity-valuation/expiresAt :kenchi-identity-valuation/isRevoked])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A node in the Murakumo distributed computation graph that orchestrates valuation reconciliation across cells."))
+    (:meaning "A license record governing the terms under which an open-authority data source may be ingested into the kenchi valuation pipeline."))
 
-  (relation :kenchi-valuation-identity/parcelHasValuation
-    (:from :kenchi-valuation-identity/ParcelValuation)
-    (:to :kenchi-valuation-identity/RegionReport)
-    (:foreign-key :kenchi-valuation-identity/entityId))
+  (relation :kenchi-identity-valuation/identityCellHasMurakumoNode
+    (:from :kenchi-identity-valuation/IdentityCell)
+    (:to :kenchi-identity-valuation/MurakumoNode)
+    (:foreign-key :kenchi-identity-valuation/entityId))
 
-  (relation :kenchi-valuation-identity/valuationAttestedBy
-    (:from :kenchi-valuation-identity/ParcelValuation)
-    (:to :kenchi-valuation-identity/ProvenanceAttestation)
-    (:foreign-key :kenchi-valuation-identity/entityId))
+  (relation :kenchi-identity-valuation/parcelValuationHasProvenanceAttestation
+    (:from :kenchi-identity-valuation/ParcelValuation)
+    (:to :kenchi-identity-valuation/ProvenanceAttestation)
+    (:foreign-key :kenchi-identity-valuation/entityId))
 
-  (relation :kenchi-valuation-identity/sourceGovernsLicense
-    (:from :kenchi-valuation-identity/SourceLicense)
-    (:to :kenchi-valuation-identity/ProvenanceAttestation)
-    (:foreign-key :kenchi-valuation-identity/entityId))
+  (relation :kenchi-identity-valuation/regionReportCoversParcelValuations
+    (:from :kenchi-identity-valuation/RegionReport)
+    (:to :kenchi-identity-valuation/ParcelValuation)
+    (:foreign-key :kenchi-identity-valuation/entityId))
 
-  (relation :kenchi-valuation-identity/identityCellOrchestratedBy
-    (:from :kenchi-valuation-identity/IdentityCell)
-    (:to :kenchi-valuation-identity/MurakumoNode)
-    (:foreign-key :kenchi-valuation-identity/entityId))
+  (relation :kenchi-identity-valuation/sourceLicenseAuthorizesParcelValuation
+    (:from :kenchi-identity-valuation/SourceLicense)
+    (:to :kenchi-identity-valuation/ParcelValuation)
+    (:foreign-key :kenchi-identity-valuation/entityId))
 
-  (relation :kenchi-valuation-identity/murakumoNodeCoversRegion
-    (:from :kenchi-valuation-identity/MurakumoNode)
-    (:to :kenchi-valuation-identity/RegionReport)
-    (:foreign-key :kenchi-valuation-identity/entityId))
+  (relation :kenchi-identity-valuation/murakumoNodeAttestsProvenanceAttestation
+    (:from :kenchi-identity-valuation/MurakumoNode)
+    (:to :kenchi-identity-valuation/ProvenanceAttestation)
+    (:foreign-key :kenchi-identity-valuation/entityId))
 
-  (action :kenchi-valuation-identity/reconcile-parcel-valuation
-    (:target :kenchi-valuation-identity/ParcelValuation)
+  (cross-relation :kenchi-identity-valuation/kenchiIdentityValuationToRepositoryAnchor
+    (:from :kenchi-identity-valuation/IdentityCell)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kenchi-identity-valuation/repositoryAnchorId))
+
+  (cross-relation :kenchi-identity-valuation/kenchiIdentityValuationToCanonicalParent
+    (:from :kenchi-identity-valuation/IdentityCell)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kenchi-identity-valuation/canonicalTargetId))
+
+  (action :kenchi-identity-valuation/transition-identity-cell
+    (:target :kenchi-identity-valuation/IdentityCell)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reconcile disagreeing source valuations into a single reconciled estimate and mark the record as reconciled."))
+    (:meaning "Advance the identity cell state machine to the next permitted state, recording the transition timestamp and incrementing the transition count."))
 
-  (action :kenchi-valuation-identity/issue-provenance-attestation
-    (:target :kenchi-valuation-identity/ProvenanceAttestation)
+  (action :kenchi-identity-valuation/register-murakumo-node
+    (:target :kenchi-identity-valuation/MurakumoNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new cryptographic attestation linking a valuation to its source authority via DID."))
+    (:meaning "Register a new mesh node into the Murakumo distributed identity mesh, assigning a mesh address and initial heartbeat interval."))
 
-  (action :kenchi-valuation-identity/publish-region-report
-    (:target :kenchi-valuation-identity/RegionReport)
+  (action :kenchi-identity-valuation/reconcile-parcel-valuation
+    (:target :kenchi-identity-valuation/ParcelValuation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a region report as published to the open ledger, making it publicly accessible."))
+    (:meaning "Reconcile multiple open-authority source measurements into a single reconciled parcel value, computing the valuation digest."))
 
-  (action :kenchi-valuation-identity/transition-identity-cell
-    (:target :kenchi-valuation-identity/IdentityCell)
+  (action :kenchi-identity-valuation/issue-provenance-attestation
+    (:target :kenchi-identity-valuation/ProvenanceAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Advance an identity cell to its next state in the state machine, recording the transition."))
+    (:meaning "Issue a cryptographically signed provenance attestation binding a valuation or report to its measurement chain and source authorities."))
 
-  (action :kenchi-valuation-identity/register-murakumo-node
-    (:target :kenchi-valuation-identity/MurakumoNode)
+  (action :kenchi-identity-valuation/publish-region-report
+    (:target :kenchi-identity-valuation/RegionReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new computation node in the Murakumo graph with assigned compute weight."))
+    (:meaning "Publish a region report to the open ledger, computing coverage ratio and median value from constituent parcel valuations."))
+
+  (action :kenchi-identity-valuation/revoke-source-license
+    (:target :kenchi-identity-valuation/SourceLicense)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revoke an active source license, halting further ingestion of data from the associated authority."))
 
 )

@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace transitionIdentityCell {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellPath: {
-      displayName: 'CellPath';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cellId: {
+      displayName: 'CellId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +59,23 @@ export namespace transitionIdentityCell {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastTransitionTimestamp: {
-      displayName: 'LastTransitionTimestamp';
+    lastTransitionAt: {
+      displayName: 'LastTransitionAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     transitionCount: {
       displayName: 'TransitionCount';
@@ -86,10 +98,12 @@ export namespace transitionIdentityCell {
   };
 
   /**
-   * Advance an identity cell to its next state in the state machine, recording the transition.
+   * Advance the identity cell state machine to the next permitted state, recording the transition timestamp and incrementing the transition count.
    */
   export interface Params {
-    readonly cellPath: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cellId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +117,11 @@ export namespace transitionIdentityCell {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastTransitionAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastTransitionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly transitionCount: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +133,7 @@ export namespace transitionIdentityCell {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advance an identity cell to its next state in the state machine, recording the transition.
+     * Advance the identity cell state machine to the next permitted state, recording the transition timestamp and incrementing the transition count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transitionIdentityCell.Params,
@@ -132,21 +148,23 @@ export namespace transitionIdentityCell {
 }
 
 /**
- * Advance an identity cell to its next state in the state machine, recording the transition.
+ * Advance the identity cell state machine to the next permitted state, recording the transition timestamp and incrementing the transition count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cellPath
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} cellId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} currentState
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastTransitionTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastTransitionAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} transitionCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace transitionIdentityCell {
 export interface transitionIdentityCell extends ActionDefinition<transitionIdentityCell.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transitionIdentityCell';
-    description: 'Advance an identity cell to its next state in the state machine, recording the transition.';
+    description: 'Advance the identity cell state machine to the next permitted state, recording the transition timestamp and incrementing the transition count.';
     displayName: 'Transition Identity Cell';
     modifiedEntities: {
       IdentityCell: {

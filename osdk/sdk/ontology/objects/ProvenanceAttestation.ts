@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ParcelValuation } from './ParcelValuation.js';
-import type { SourceLicense } from './SourceLicense.js';
+import type { MurakumoNode } from './MurakumoNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,49 +18,46 @@ import type {
 
 export namespace ProvenanceAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
-    | 'chainDepth'
+    | 'attestationId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didIdentifier'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'issuedAt'
+    | 'issuerDid'
     | 'isValid'
-    | 'signatureHash'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signatureDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly licensedSources: $SingleLinkAccessor<SourceLicense>;
-    readonly valuedParcel: $SingleLinkAccessor<ParcelValuation>;
+    readonly murakumoNode: $SingleLinkAccessor<MurakumoNode>;
+    readonly parcelValuation: $SingleLinkAccessor<ParcelValuation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'AttestationId'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly attestationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChainDepth'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainDepth: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DidIdentifier'
-     */
-    readonly didIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +85,39 @@ export namespace ProvenanceAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'IssuedAt'
+     */
+    readonly issuedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IssuerDid'
+     */
+    readonly issuerDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsValid'
      */
     readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignatureHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly signatureHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignatureDigest'
+     */
+    readonly signatureDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface ProvenanceAttestation extends $ObjectTypeDefinition {
     strictProps: ProvenanceAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProvenanceAttestation';
-    description: 'A cryptographically signed attestation recording the origin and lineage of a valuation result.';
+    description: 'A cryptographically signed attestation binding a valuation or report to its source authorities and measurement chain.';
     displayName: 'Provenance Attestation';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface ProvenanceAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      licensedSources: $ObjectMetadata.Link<SourceLicense, false>;
-      valuedParcel: $ObjectMetadata.Link<ParcelValuation, false>;
+      murakumoNode: $ObjectMetadata.Link<MurakumoNode, false>;
+      parcelValuation: $ObjectMetadata.Link<ParcelValuation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,27 +185,21 @@ export interface ProvenanceAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'AttestationId'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChainDepth'
+       *   display name: 'CanonicalTargetId'
        */
-      chainDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DidIdentifier'
-       */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +227,39 @@ export interface ProvenanceAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IssuedAt'
+       */
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IssuerDid'
+       */
+      issuerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsValid'
        */
       isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignatureHash'
+       *   display name: 'OntologyVerificationState'
        */
-      signatureHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignatureDigest'
+       */
+      signatureDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

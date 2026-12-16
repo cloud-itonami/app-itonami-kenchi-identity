@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishRegionReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +53,17 @@ export namespace publishRegionReport {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     medianValue: {
       displayName: 'MedianValue';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     parcelCount: {
       displayName: 'ParcelCount';
@@ -59,17 +71,29 @@ export namespace publishRegionReport {
       nullable: false;
       type: 'integer';
     };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     regionCode: {
       displayName: 'RegionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reportTimestamp: {
-      displayName: 'ReportTimestamp';
+    reportId: {
+      displayName: 'ReportId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,13 @@ export namespace publishRegionReport {
   };
 
   /**
-   * Mark a region report as published to the open ledger, making it publicly accessible.
+   * Publish a region report to the open ledger, computing coverage ratio and median value from constituent parcel valuations.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +127,19 @@ export namespace publishRegionReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly medianValue?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly medianValue: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly parcelCount: ActionParam.PrimitiveType<'integer'>;
 
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly regionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly reportTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly reportId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace publishRegionReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a region report as published to the open ledger, making it publicly accessible.
+     * Publish a region report to the open ledger, computing coverage ratio and median value from constituent parcel valuations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishRegionReport.Params,
@@ -132,29 +164,33 @@ export namespace publishRegionReport {
 }
 
 /**
- * Mark a region report as published to the open ledger, making it publicly accessible.
+ * Publish a region report to the open ledger, computing coverage ratio and median value from constituent parcel valuations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"double">} medianValue
+ * @param {ActionParam.PrimitiveType<"double">} [medianValue]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} parcelCount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
  * @param {ActionParam.PrimitiveType<"string">} regionCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [reportTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} reportId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishRegionReport extends ActionDefinition<publishRegionReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishRegionReport';
-    description: 'Mark a region report as published to the open ledger, making it publicly accessible.';
+    description: 'Publish a region report to the open ledger, computing coverage ratio and median value from constituent parcel valuations.';
     displayName: 'Publish Region Report';
     modifiedEntities: {
       RegionReport: {

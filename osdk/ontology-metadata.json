@@ -2,7 +2,7 @@
   "actionTypes": {
     "issue-provenance-attestation": {
       "apiName": "issue-provenance-attestation",
-      "description": "Create a new cryptographic attestation linking a valuation to its source authority via DID.",
+      "description": "Issue a cryptographically signed provenance attestation binding a valuation or report to its measurement chain and source authorities.",
       "displayName": "Issue Provenance Attestation",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "attestationId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
+          "displayName": "AttestationId",
           "required": true,
           "typeClasses": []
         },
-        "chainDepth": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ChainDepth",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -35,15 +35,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidIdentifier",
           "required": true,
           "typeClasses": []
         },
@@ -136,13 +127,49 @@
           "required": false,
           "typeClasses": []
         },
-        "signatureHash": {
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "issuerDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignatureHash",
+          "displayName": "IssuerDid",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signatureDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignatureDigest",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "publish-region-report": {
       "apiName": "publish-region-report",
-      "description": "Mark a region report as published to the open ledger, making it publicly accessible.",
+      "description": "Publish a region report to the open ledger, computing coverage ratio and median value from constituent parcel valuations.",
       "displayName": "Publish Region Report",
       "operations": [
         {
@@ -178,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageRatio",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,22 +312,22 @@
             }
           }
         },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
-          "required": false,
-          "typeClasses": []
-        },
         "medianValue": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "MedianValue",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "parcelCount": {
@@ -294,6 +339,15 @@
           "required": true,
           "typeClasses": []
         },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "regionCode": {
           "dataType": {
             "type": "string"
@@ -303,12 +357,21 @@
           "required": true,
           "typeClasses": []
         },
-        "reportTimestamp": {
+        "reportId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReportTimestamp",
+          "displayName": "ReportId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +399,7 @@
     },
     "reconcile-parcel-valuation": {
       "apiName": "reconcile-parcel-valuation",
-      "description": "Reconcile disagreeing source valuations into a single reconciled estimate and mark the record as reconciled.",
+      "description": "Reconcile multiple open-authority source measurements into a single reconciled parcel value, computing the valuation digest.",
       "displayName": "Reconcile Parcel Valuation",
       "operations": [
         {
@@ -345,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -369,15 +441,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "estimatedValue": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EstimatedValue",
           "required": true,
           "typeClasses": []
         },
@@ -443,12 +506,12 @@
             }
           }
         },
-        "isReconciled": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsReconciled",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -461,12 +524,39 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceAuthorityCount": {
+        "reconciledValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReconciledValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "reconciliationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReconciliationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SourceAuthorityCount",
+          "displayName": "SourceCount",
           "required": false,
           "typeClasses": []
         },
@@ -488,12 +578,21 @@
           "required": true,
           "typeClasses": []
         },
-        "valuationTimestamp": {
+        "valuationDigest": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ValuationTimestamp",
+          "displayName": "ValuationDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "valuationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValuationId",
           "required": true,
           "typeClasses": []
         }
@@ -503,7 +602,7 @@
     },
     "register-murakumo-node": {
       "apiName": "register-murakumo-node",
-      "description": "Register a new computation node in the Murakumo graph with assigned compute weight.",
+      "description": "Register a new mesh node into the Murakumo distributed identity mesh, assigning a mesh address and initial heartbeat interval.",
       "displayName": "Register Murakumo Node",
       "operations": [
         {
@@ -512,13 +611,13 @@
         }
       ],
       "parameters": {
-        "computeWeight": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComputeWeight",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -610,6 +709,15 @@
             }
           }
         },
+        "heartbeatIntervalMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "HeartbeatIntervalMs",
+          "required": false,
+          "typeClasses": []
+        },
         "isOnline": {
           "dataType": {
             "type": "boolean"
@@ -619,31 +727,49 @@
           "required": false,
           "typeClasses": []
         },
-        "linkedCellCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LinkedCellCount",
-          "required": false,
-          "typeClasses": []
-        },
-        "nodeName": {
+        "meshAddress": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NodeName",
+          "displayName": "MeshAddress",
           "required": true,
           "typeClasses": []
         },
-        "registeredTimestamp": {
+        "nodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NodeId",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RegisteredTimestamp",
+          "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -668,9 +794,212 @@
       "rid": "ri.action.register-murakumo-node",
       "status": "ACTIVE"
     },
+    "revoke-source-license": {
+      "apiName": "revoke-source-license",
+      "description": "Revoke an active source license, halting further ingestion of data from the associated authority.",
+      "displayName": "Revoke Source License",
+      "operations": [
+        {
+          "objectTypeApiName": "SourceLicense",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "expiresAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiresAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "grantedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GrantedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "isRevoked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRevoked",
+          "required": false,
+          "typeClasses": []
+        },
+        "licenseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LicenseId",
+          "required": true,
+          "typeClasses": []
+        },
+        "licenseType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LicenseType",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceAuthority": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceAuthority",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.revoke-source-license",
+      "status": "ACTIVE"
+    },
     "transition-identity-cell": {
       "apiName": "transition-identity-cell",
-      "description": "Advance an identity cell to its next state in the state machine, recording the transition.",
+      "description": "Advance the identity cell state machine to the next permitted state, recording the transition timestamp and incrementing the transition count.",
       "displayName": "Transition Identity Cell",
       "operations": [
         {
@@ -679,12 +1008,21 @@
         }
       ],
       "parameters": {
-        "cellPath": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellPath",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cellId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CellId",
           "required": true,
           "typeClasses": []
         },
@@ -786,21 +1124,30 @@
             }
           }
         },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastTransitionTimestamp": {
+        "lastTransitionAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastTransitionTimestamp",
+          "displayName": "LastTransitionAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +1185,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kenchi-identity under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "IdentityCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1296,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "orchestratingNodes",
+          "apiName": "murakumoNodes",
           "cardinality": "MANY",
-          "displayName": "orchestratingNodes",
-          "linkTypeRid": "ri.IdentityCell.identity-cell-orchestrated-by.MurakumoNode",
+          "displayName": "murakumoNodes",
+          "linkTypeRid": "ri.IdentityCell.identity-cell-has-murakumo-node.MurakumoNode",
           "objectTypeApiName": "MurakumoNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kenchi-identity-valuation-to-repository-anchor.IdentityCell",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kenchi-identity-valuation-to-canonical-parent.IdentityCell",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1326,7 @@
         "aliases": [],
         "apiName": "IdentityCell",
         "datasources": [],
-        "description": "A state-machine cell within the kenchi identity graph governing actor permissions and lifecycle transitions.",
+        "description": "A state-machine cell within the kenchi identity graph, governing lifecycle transitions of a sovereign identity artifact.",
         "displayName": "Identity Cell",
         "icon": {
           "color": "#2D72D2",
@@ -979,12 +1336,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cellPath": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellPath",
-            "rid": "ri.IdentityCell.cellPath",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IdentityCell.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CellId",
+            "rid": "ri.IdentityCell.cellId",
             "status": {
               "type": "active"
             },
@@ -1063,24 +1432,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "lastTransitionAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsActive",
-            "rid": "ri.IdentityCell.isActive",
+            "displayName": "LastTransitionAt",
+            "rid": "ri.IdentityCell.lastTransitionAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastTransitionTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastTransitionTimestamp",
-            "rid": "ri.IdentityCell.lastTransitionTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IdentityCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IdentityCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1514,7 @@
     "MurakumoNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,20 +1523,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "identityCells",
+          "apiName": "identityCell",
           "cardinality": "ONE",
-          "displayName": "identityCells",
+          "displayName": "identityCell",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IdentityCell.identity-cell-orchestrated-by.MurakumoNode",
+          "linkTypeRid": "ri.IdentityCell.identity-cell-has-murakumo-node.MurakumoNode",
           "objectTypeApiName": "IdentityCell",
           "status": "ACTIVE"
         },
         {
-          "apiName": "regionReports",
+          "apiName": "provenanceAttestations",
           "cardinality": "MANY",
-          "displayName": "regionReports",
-          "linkTypeRid": "ri.MurakumoNode.murakumo-node-covers-region.RegionReport",
-          "objectTypeApiName": "RegionReport",
+          "displayName": "provenanceAttestations",
+          "linkTypeRid": "ri.MurakumoNode.murakumo-node-attests-provenance-attestation.ProvenanceAttestation",
+          "objectTypeApiName": "ProvenanceAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1163,8 +1544,8 @@
         "aliases": [],
         "apiName": "MurakumoNode",
         "datasources": [],
-        "description": "A node in the Murakumo distributed computation graph that orchestrates valuation reconciliation across cells.",
-        "displayName": "Murakumo Node",
+        "description": "A node in the Murakumo distributed mesh that participates in cross-realm identity attestation and georegistration.",
+        "displayName": "Murakumo Mesh Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1173,12 +1554,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "computeWeight": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ComputeWeight",
-            "rid": "ri.MurakumoNode.computeWeight",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MurakumoNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1245,6 +1626,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "heartbeatIntervalMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HeartbeatIntervalMs",
+            "rid": "ri.MurakumoNode.heartbeatIntervalMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isOnline": {
             "dataType": {
               "type": "boolean"
@@ -1257,36 +1650,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkedCellCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "LinkedCellCount",
-            "rid": "ri.MurakumoNode.linkedCellCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "nodeName": {
+          "meshAddress": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodeName",
-            "rid": "ri.MurakumoNode.nodeName",
+            "displayName": "MeshAddress",
+            "rid": "ri.MurakumoNode.meshAddress",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredTimestamp": {
+          "nodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NodeId",
+            "rid": "ri.MurakumoNode.nodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MurakumoNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredTimestamp",
-            "rid": "ri.MurakumoNode.registeredTimestamp",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.MurakumoNode.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MurakumoNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1327,7 +1744,7 @@
     "ParcelValuation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1336,19 +1753,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "regionReports",
+          "apiName": "provenanceAttestations",
           "cardinality": "MANY",
-          "displayName": "regionReports",
-          "linkTypeRid": "ri.ParcelValuation.parcel-has-valuation.RegionReport",
+          "displayName": "provenanceAttestations",
+          "linkTypeRid": "ri.ParcelValuation.parcel-valuation-has-provenance-attestation.ProvenanceAttestation",
+          "objectTypeApiName": "ProvenanceAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "regionReport",
+          "cardinality": "ONE",
+          "displayName": "regionReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RegionReport.region-report-covers-parcel-valuations.ParcelValuation",
           "objectTypeApiName": "RegionReport",
           "status": "ACTIVE"
         },
         {
-          "apiName": "attestations",
-          "cardinality": "MANY",
-          "displayName": "attestations",
-          "linkTypeRid": "ri.ParcelValuation.valuation-attested-by.ProvenanceAttestation",
-          "objectTypeApiName": "ProvenanceAttestation",
+          "apiName": "sourceLicense",
+          "cardinality": "ONE",
+          "displayName": "sourceLicense",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SourceLicense.source-license-authorizes-parcel-valuation.ParcelValuation",
+          "objectTypeApiName": "SourceLicense",
           "status": "ACTIVE"
         }
       ],
@@ -1356,8 +1783,8 @@
         "aliases": [],
         "apiName": "ParcelValuation",
         "datasources": [],
-        "description": "A measured valuation of a single real-estate parcel derived from one or more external market authorities.",
-        "displayName": "Parcel Valuation Record",
+        "description": "A reconciled valuation record for a single land parcel, derived from multiple open-authority measurements.",
+        "displayName": "Parcel Valuation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1366,6 +1793,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ParcelValuation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1402,18 +1841,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedValue": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EstimatedValue",
-            "rid": "ri.ParcelValuation.estimatedValue",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1438,12 +1865,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReconciled": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsReconciled",
-            "rid": "ri.ParcelValuation.isReconciled",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ParcelValuation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1462,12 +1889,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceAuthorityCount": {
+          "reconciledValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReconciledValue",
+            "rid": "ri.ParcelValuation.reconciledValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reconciliationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReconciliationTimestamp",
+            "rid": "ri.ParcelValuation.reconciliationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ParcelValuation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SourceAuthorityCount",
-            "rid": "ri.ParcelValuation.sourceAuthorityCount",
+            "displayName": "SourceCount",
+            "rid": "ri.ParcelValuation.sourceCount",
             "status": {
               "type": "active"
             },
@@ -1498,12 +1961,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "valuationTimestamp": {
+          "valuationDigest": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ValuationTimestamp",
-            "rid": "ri.ParcelValuation.valuationTimestamp",
+            "displayName": "ValuationDigest",
+            "rid": "ri.ParcelValuation.valuationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "valuationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValuationId",
+            "rid": "ri.ParcelValuation.valuationId",
             "status": {
               "type": "active"
             },
@@ -1520,7 +1995,7 @@
     "ProvenanceAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1529,21 +2004,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "valuedParcel",
+          "apiName": "parcelValuation",
           "cardinality": "ONE",
-          "displayName": "valuedParcel",
+          "displayName": "parcelValuation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ParcelValuation.valuation-attested-by.ProvenanceAttestation",
+          "linkTypeRid": "ri.ParcelValuation.parcel-valuation-has-provenance-attestation.ProvenanceAttestation",
           "objectTypeApiName": "ParcelValuation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "licensedSources",
+          "apiName": "murakumoNode",
           "cardinality": "ONE",
-          "displayName": "licensedSources",
+          "displayName": "murakumoNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SourceLicense.source-governs-license.ProvenanceAttestation",
-          "objectTypeApiName": "SourceLicense",
+          "linkTypeRid": "ri.MurakumoNode.murakumo-node-attests-provenance-attestation.ProvenanceAttestation",
+          "objectTypeApiName": "MurakumoNode",
           "status": "ACTIVE"
         }
       ],
@@ -1551,7 +2026,7 @@
         "aliases": [],
         "apiName": "ProvenanceAttestation",
         "datasources": [],
-        "description": "A cryptographically signed attestation recording the origin and lineage of a valuation result.",
+        "description": "A cryptographically signed attestation binding a valuation or report to its source authorities and measurement chain.",
         "displayName": "Provenance Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1561,24 +2036,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "attestationId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.ProvenanceAttestation.attestationTimestamp",
+            "displayName": "AttestationId",
+            "rid": "ri.ProvenanceAttestation.attestationId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chainDepth": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ChainDepth",
-            "rid": "ri.ProvenanceAttestation.chainDepth",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvenanceAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1591,18 +2066,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ProvenanceAttestation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "didIdentifier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DidIdentifier",
-            "rid": "ri.ProvenanceAttestation.didIdentifier",
             "status": {
               "type": "active"
             },
@@ -1669,12 +2132,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signatureHash": {
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.ProvenanceAttestation.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issuerDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignatureHash",
-            "rid": "ri.ProvenanceAttestation.signatureHash",
+            "displayName": "IssuerDid",
+            "rid": "ri.ProvenanceAttestation.issuerDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvenanceAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvenanceAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signatureDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignatureDigest",
+            "rid": "ri.ProvenanceAttestation.signatureDigest",
             "status": {
               "type": "active"
             },
@@ -1715,7 +2226,7 @@
     "RegionReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1725,20 +2236,10 @@
       "linkTypes": [
         {
           "apiName": "parcelValuations",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "parcelValuations",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ParcelValuation.parcel-has-valuation.RegionReport",
+          "linkTypeRid": "ri.RegionReport.region-report-covers-parcel-valuations.ParcelValuation",
           "objectTypeApiName": "ParcelValuation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "computingNodes",
-          "cardinality": "ONE",
-          "displayName": "computingNodes",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MurakumoNode.murakumo-node-covers-region.RegionReport",
-          "objectTypeApiName": "MurakumoNode",
           "status": "ACTIVE"
         }
       ],
@@ -1746,7 +2247,7 @@
         "aliases": [],
         "apiName": "RegionReport",
         "datasources": [],
-        "description": "An aggregated valuation report covering a geographic region, reconciling multiple parcel valuations.",
+        "description": "An aggregated cadastral report covering a geographic region, summarizing parcel valuations and source coverage.",
         "displayName": "Region Report",
         "icon": {
           "color": "#2D72D2",
@@ -1756,6 +2257,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegionReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageRatio",
+            "rid": "ri.RegionReport.coverageRatio",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1816,24 +2341,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsPublished",
-            "rid": "ri.RegionReport.isPublished",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "medianValue": {
             "dataType": {
               "type": "double"
             },
             "displayName": "MedianValue",
             "rid": "ri.RegionReport.medianValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegionReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1852,6 +2377,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.RegionReport.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "regionCode": {
             "dataType": {
               "type": "string"
@@ -1864,12 +2401,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportTimestamp": {
+          "reportId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ReportTimestamp",
-            "rid": "ri.RegionReport.reportTimestamp",
+            "displayName": "ReportId",
+            "rid": "ri.RegionReport.reportId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegionReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1910,7 +2459,7 @@
     "SourceLicense": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1919,11 +2468,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestations",
+          "apiName": "parcelValuations",
           "cardinality": "MANY",
-          "displayName": "attestations",
-          "linkTypeRid": "ri.SourceLicense.source-governs-license.ProvenanceAttestation",
-          "objectTypeApiName": "ProvenanceAttestation",
+          "displayName": "parcelValuations",
+          "linkTypeRid": "ri.SourceLicense.source-license-authorizes-parcel-valuation.ParcelValuation",
+          "objectTypeApiName": "ParcelValuation",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2480,7 @@
         "aliases": [],
         "apiName": "SourceLicense",
         "datasources": [],
-        "description": "A license record governing the use and redistribution terms of a valuation data source.",
+        "description": "A license record governing the terms under which an open-authority data source may be ingested into the kenchi valuation pipeline.",
         "displayName": "Source License",
         "icon": {
           "color": "#2D72D2",
@@ -1941,24 +2490,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allowsRedistribution": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "AllowsRedistribution",
-            "rid": "ri.SourceLicense.allowsRedistribution",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "attributionRequired": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AttributionRequired",
-            "rid": "ri.SourceLicense.attributionRequired",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceLicense.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2013,6 +2550,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expiresAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiresAt",
+            "rid": "ri.SourceLicense.expiresAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2025,12 +2574,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedTimestamp": {
+          "grantedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IssuedTimestamp",
-            "rid": "ri.SourceLicense.issuedTimestamp",
+            "displayName": "GrantedAt",
+            "rid": "ri.SourceLicense.grantedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isRevoked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRevoked",
+            "rid": "ri.SourceLicense.isRevoked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "licenseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LicenseId",
+            "rid": "ri.SourceLicense.licenseId",
             "status": {
               "type": "active"
             },
@@ -2049,12 +2622,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceName",
-            "rid": "ri.SourceLicense.sourceName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceLicense.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceLicense.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceAuthority": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceAuthority",
+            "rid": "ri.SourceLicense.sourceAuthority",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2688,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kenchiIdentityValuationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kenchiIdentityValuationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kenchi-identity-valuation-to-repository-anchor.IdentityCell",
+          "objectTypeApiName": "IdentityCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kenchiIdentityValuationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kenchiIdentityValuationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kenchi-identity-valuation-to-canonical-parent.IdentityCell",
+          "objectTypeApiName": "IdentityCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKenchiIdentity",
-    "description": "Ontology for worldwide real-estate valuation, provenance attestation, and identity governance across the kenchi cadastral survey substrate.",
-    "displayName": "Kenchi Cadastral Valuation Ontology",
+    "description": "Cadastral land-survey ontology that measures, reconciles, and provenance-stamps parcel valuations across open authorities while maintaining identity-cell state machines and Murakumo mesh-node registra",
+    "displayName": "Kenchi Identity & Valuation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kenchi-identity-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
